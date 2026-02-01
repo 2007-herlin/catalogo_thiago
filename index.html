@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Pro - Bodega Thiago</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',    
+                            darker: '#020617', 
+                            light: '#f1f5f9',   
+                            primary: '#10b981', 
+                            accent: '#f59e0b',  
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-primary selection:text-white pb-20 md:pb-0">
+
+    <div class="flex min-h-screen">
+
+    
+        <aside
+            class="w-64 bg-brand-darker text-white hidden md:flex flex-col fixed h-full z-30 transition-all duration-300">
+            <div class="p-6 border-b border-slate-800">
+                <h1
+                    class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">
+                    THIAGO<span class="text-white font-light">ADMIN</span>
+                </h1>
+                <p class="text-xs text-slate-500 mt-1 uppercase tracking-widest font-semibold">Panel de Control</p>
+            </div>
+
+            <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+                <a href="#"
+                    class="flex items-center gap-3 bg-slate-800/50 text-brand-primary p-3 rounded-xl font-medium border border-slate-700/50 shadow-sm relative overflow-hidden group">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <i class="ph ph-package text-xl"></i>
+                    <span>Inventario</span>
+                </a>
+
+                <a href="admin.html"
+                    class="flex items-center gap-3 text-slate-400 hover:text-white hover:bg-slate-800 p-3 rounded-xl transition-all duration-200 group">
+                    <i class="ph ph-storefront text-xl group-hover:text-amber-400 transition-colors"></i>
+                    <span>Ver Tienda</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center text-slate-300">
+                        <i class="ph ph-user"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-white">Admin</p>
+                        <p class="text-xs text-slate-500">Sesión Activa</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+       
+        <main class="flex-1 p-4 md:p-8 md:ml-64 w-full">
+            <div class="max-w-7xl mx-auto space-y-6">
+
+           
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-2">
+                    <div>
+                        <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Gestión de Productos</h2>
+                        <p class="text-slate-500 mt-1">Administra tu catálogo en tiempo real.</p>
+                    </div>
+
+                    <button onclick="toggleModal()"
+                        class="hidden md:flex bg-brand-primary hover:bg-emerald-600 text-white px-6 py-3 rounded-xl font-bold items-center gap-2 shadow-lg shadow-emerald-500/20 transition-all hover:-translate-y-1 active:translate-y-0">
+                        <i class="ph ph-plus-circle text-xl"></i> Nuevo Producto
+                    </button>
+                 
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+                        <div class="bg-blue-50 p-2 rounded-xl text-blue-600"><i class="ph ph-cube text-xl"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-bold uppercase">Total</p>
+                            <p class="text-xl font-bold text-slate-800" id="total-count">-</p>
+                        </div>
+                    </div>
+                  
+                </div>
+
+             
+                <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden">
+
+               
+                    <div class="hidden md:block overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 border-b border-slate-100">
+                                <tr>
+                                    <th class="p-4 font-bold text-slate-400 text-xs uppercase tracking-wider">ID</th>
+                                    <th class="p-4 font-bold text-slate-400 text-xs uppercase tracking-wider">Producto
+                                    </th>
+                                    <th class="p-4 font-bold text-slate-400 text-xs uppercase tracking-wider">Categoría
+                                    </th>
+                                    <th
+                                        class="p-4 font-bold text-slate-400 text-xs uppercase tracking-wider text-right">
+                                        Precio</th>
+                                    <th
+                                        class="p-4 font-bold text-slate-400 text-xs uppercase tracking-wider text-center">
+                                        Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-tabla" class="divide-y divide-slate-50 text-sm">
+                              
+                            </tbody>
+                        </table>
+                    </div>
+
+                   
+                    <div id="lista-cards" class="md:hidden grid grid-cols-1 gap-4 p-4 bg-slate-50/50">
+                      
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+    <div
+        class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around items-center p-3 z-40 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+        <a href="#" class="flex flex-col items-center gap-1 text-brand-primary">
+            <i class="ph-fill ph-package text-2xl"></i>
+            <span class="text-[10px] font-bold">Inventario</span>
+        </a>
+
+        <button onclick="toggleModal()"
+            class="flex items-center justify-center bg-brand-primary text-white w-12 h-12 rounded-full shadow-lg shadow-emerald-500/30 transform -translate-y-4 border-4 border-slate-50">
+            <i class="ph ph-plus text-2xl"></i>
+        </button>
+
+        <a href="admin.html" class="flex flex-col items-center gap-1 text-slate-400 hover:text-brand-dark">
+            <i class="ph ph-storefront text-2xl"></i>
+            <span class="text-[10px] font-medium">Tienda</span>
+        </a>
+    </div>
+
+   
+    <div id="modal" class="fixed inset-0 z-50 hidden">
+     
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity" onclick="toggleModal()"></div>
+
+    
+        <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+            <div
+                class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden pointer-events-auto transform transition-all scale-100 animate-[fadeIn_0.2s_ease-out]">
+
+                <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                    <div>
+                        <h3 id="modal-title" class="text-xl font-bold text-slate-800">Añadir Nuevo</h3>
+                        <p class="text-xs text-slate-500">Ingresa los detalles del producto</p>
+                    </div>
+                    <button onclick="toggleModal()"
+                        class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-red-50 hover:text-red-500 transition-colors">
+                        <i class="ph ph-x text-lg"></i>
+                    </button>
+                </div>
+
+                <form id="f" class="p-6 space-y-5">
+                    <input type="hidden" id="prod-id">
+
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-400 uppercase tracking-wide ml-1">Nombre del
+                            Producto</label>
+                        <div class="relative">
+                            <i class="ph ph-tag absolute left-3 top-3.5 text-slate-400"></i>
+                            <input id="n"
+                                class="w-full bg-slate-50 border border-slate-200 pl-10 p-3 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all text-sm font-medium"
+                                placeholder="Ej. Coca Cola 3L" required>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold text-slate-400 uppercase tracking-wide ml-1">Precio
+                                (S/)</label>
+                            <div class="relative">
+                                <i class="ph ph-currency-dollar absolute left-3 top-3.5 text-slate-400"></i>
+                                <input id="p" type="number" step="0.1"
+                                    class="w-full bg-slate-50 border border-slate-200 pl-10 p-3 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all text-sm font-medium"
+                                    placeholder="0.00" required>
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <label
+                                class="text-xs font-bold text-slate-400 uppercase tracking-wide ml-1">Categoría</label>
+                            <div class="relative">
+                                <i class="ph ph-squares-four absolute left-3 top-3.5 text-slate-400"></i>
+                                <select id="c"
+                                    class="w-full bg-slate-50 border border-slate-200 pl-10 p-3 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all text-sm font-medium appearance-none"
+                                    required>
+                                    <option value="" disabled selected>Elegir...</option>
+                                    <option value="Bebidas">Bebidas</option>
+                                    <option value="Abarrotes">Abarrotes</option>
+                                    <option value="Frutas">Frutas</option>
+                                    <option value="Lácteos">Lácteos</option>
+                                    <option value="Snacks">Snacks</option>
+                                    <option value="Limpieza">Limpieza</option>
+                                    <option value="Panadería">Panadería</option>
+                                </select>
+                                <i
+                                    class="ph ph-caret-down absolute right-3 top-3.5 text-slate-400 pointer-events-none"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-400 uppercase tracking-wide ml-1">URL Imagen</label>
+                        <div class="relative">
+                            <i class="ph ph-image absolute left-3 top-3.5 text-slate-400"></i>
+                            <input id="i"
+                                class="w-full bg-slate-50 border border-slate-200 pl-10 p-3 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all text-sm font-medium"
+                                placeholder="https://..." required>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-slate-900 text-white p-4 rounded-xl font-bold hover:bg-emerald-600 transition-all shadow-lg shadow-slate-900/20 active:scale-95 flex justify-center items-center gap-2">
+                        <i class="ph ph-floppy-disk text-xl"></i> Guardar Cambios
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+ 
+    const client = supabase.createClient('https://yvyrbmlzlfrqatxwfemm.supabase.co', 'sb_publishable_eSJ74_4UWZLS-YX3l5RfRQ_NptwqBGG');
+    const modal = document.getElementById('modal');
+    const form = document.getElementById('f');
+
+
+    function toggleModal() {
+        if (modal.classList.contains('hidden')) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        } else {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+           
+            setTimeout(() => {
+                form.reset();
+                document.getElementById('prod-id').value = '';
+                document.getElementById('modal-title').innerText = 'Añadir Nuevo';
+            }, 200);
+        }
+    }
+
+   
+    async function cargar() {
+        const tableBody = document.getElementById('lista-tabla');
+        const cardList = document.getElementById('lista-cards');
+
+        const { data, error } = await client.from('productos').select('*').order('id', { ascending: false });
+
+        if (error) {
+            console.error("Error:", error);
+            return;
+        }
+
+        document.getElementById('total-count').innerText = data.length;
+        renderDesktopTable(data, tableBody);
+        renderMobileCards(data, cardList);
+    }
+
+    function renderDesktopTable(data, container) {
+        container.innerHTML = data.map(p => `
+            <tr class="hover:bg-slate-50 transition border-b border-slate-50 group">
+                <td class="p-4 text-xs font-mono text-slate-400">#${p.id}</td>
+                <td class="p-4 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-slate-100 overflow-hidden border border-slate-200">
+                        <img src="${p.imagen}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100?text=No+Img'">
+                    </div>
+                    <span class="font-bold text-slate-700">${p.nombre}</span>
+                </td>
+                <td class="p-4">
+                    <span class="px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-[11px] font-bold uppercase border border-emerald-100">
+                        ${p.categoria}
+                    </span>
+                </td>
+                <td class="p-4 text-right font-bold text-slate-900">S/ ${parseFloat(p.precio).toFixed(2)}</td>
+                <td class="p-4 text-center">
+                    <div class="flex items-center justify-center gap-2">
+                        <button onclick="prepararEdicion(${p.id}, '${p.nombre.replace(/'/g, "\\'")}', ${p.precio}, '${p.categoria}', '${p.imagen}')" 
+                                class="w-8 h-8 rounded-lg bg-blue-50 text-blue-500 hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="ph ph-pencil-simple"></i>
+                        </button>
+                        <button onclick="eliminar(${p.id})" class="w-8 h-8 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all flex items-center justify-center">
+                            <i class="ph ph-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function renderMobileCards(data, container) {
+        container.innerHTML = data.map(p => `
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex gap-4 items-center">
+                <div class="w-20 h-20 bg-slate-100 rounded-lg overflow-hidden flex-shrink-0 border border-slate-200">
+                    <img src="${p.imagen}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100?text=No+Img'">
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-bold text-slate-800 text-sm truncate pr-2">${p.nombre}</h4>
+                        <span class="font-bold text-emerald-600 text-sm">S/${parseFloat(p.precio).toFixed(2)}</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1 uppercase font-semibold">${p.categoria}</p>
+                    <div class="flex gap-2 mt-3">
+                        <button onclick="prepararEdicion(${p.id}, '${p.nombre.replace(/'/g, "\\'")}', ${p.precio}, '${p.categoria}', '${p.imagen}')" 
+                                class="flex-1 bg-slate-50 text-slate-600 py-2 rounded-lg text-xs font-bold border border-slate-100">
+                            Editar
+                        </button>
+                        <button onclick="eliminar(${p.id})" class="w-10 bg-red-50 text-red-500 rounded-lg flex items-center justify-center border border-red-100">
+                            <i class="ph ph-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    
+    form.onsubmit = async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('prod-id').value;
+        
+        const payload = {
+            nombre: document.getElementById('n').value,
+            precio: parseFloat(document.getElementById('p').value),
+            categoria: document.getElementById('c').value,
+            imagen: document.getElementById('i').value
+        };
+
+        const btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ph ph-spinner animate-spin text-xl"></i>';
+
+        try {
+            if (id) {
+               
+                const { error } = await client.from('productos').update(payload).eq('id', id);
+                if (error) throw error;
+            } else {
+         
+                const { error } = await client.from('productos').insert([payload]);
+                if (error) throw error;
+            }
+            
+            toggleModal();
+            cargar();
+        } catch (err) {
+            alert('Error: ' + err.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="ph ph-floppy-disk text-xl"></i> Guardar Cambios';
+        }
+    };
+
+    function prepararEdicion(id, nombre, precio, categoria, imagen) {
+
+        document.getElementById('prod-id').value = id;
+        document.getElementById('n').value = nombre;
+        document.getElementById('p').value = precio;
+        document.getElementById('c').value = categoria;
+        document.getElementById('i').value = imagen;
+        
+        document.getElementById('modal-title').innerText = 'Editar Producto';
+        
+        if (modal.classList.contains('hidden')) toggleModal();
+    }
+
+    async function eliminar(id) {
+        if (confirm('¿Estás seguro de eliminar este producto?')) {
+            const { error } = await client.from('productos').delete().eq('id', id);
+            if (error) alert("Error al eliminar");
+            cargar();
+        }
+    }
+
+    cargar();
+</script>
+</body>
+
+</html>

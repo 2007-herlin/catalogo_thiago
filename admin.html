@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bodega Thiago - Premium Market</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#2ecc71',
+                            darkGreen: '#27ae60',
+                            orange: '#e67e22',
+                            dark: '#2c3e50',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'progress': 'progress 5s linear infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        progress: {
+                            '0%': { transform: 'scaleX(0)' },
+                            '100%': { transform: 'scaleX(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .carousel-slide {
+            transition: opacity 1s ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 antialiased overflow-x-hidden relative pb-16">
+
+
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 text-2xl font-extrabold text-brand-darkGreen tracking-tight">
+                <i class="ph ph-basket text-brand-orange text-3xl"></i>
+                Bodega Thiago
+            </a>
+
+            <div class="relative group">
+                <button id="cart-btn"
+                    class="p-2 text-2xl text-brand-dark hover:text-brand-green transition-transform hover:scale-110">
+                    <i class="ph ph-shopping-cart"></i>
+                </button>
+                <span id="cart-count"
+                    class="absolute -top-1 -right-1 bg-brand-orange text-white text-xs font-bold h-5 w-5 rounded-full flex items-center justify-center shadow-md hidden">0</span>
+            </div>
+        </div>
+    </header>
+
+
+    <main>
+
+
+        <section class="relative h-[450px] md:h-[600px] w-full overflow-hidden mb-8 md:mb-12 group">
+            <div id="carousel-container" class="absolute inset-0 w-full h-full">
+                <!-- Slide 1 -->
+                <div class="carousel-slide absolute inset-0 opacity-100 transition-opacity duration-1000 ease-in-out">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1920"
+                        class="w-full h-full object-cover transform scale-105 group-hover:scale-100 transition-transform duration-[10s]"
+                        alt="Hero 1">
+                    <div class="absolute inset-0 z-20 flex items-center">
+                        <div class="container mx-auto px-4 md:px-8">
+                            <div class="max-w-xl animate-fade-in-up">
+                                <span
+                                    class="bg-brand-orange text-white text-xs md:text-sm font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-4 inline-block shadow-lg">Premium
+                                    Market</span>
+                                <h1
+                                    class="text-4xl md:text-7xl font-black text-white mb-6 leading-tight drop-shadow-2xl">
+                                    Calidad que <span class="text-brand-green">Inspira</span>
+                                </h1>
+                                <p class="text-gray-200 text-lg md:text-xl mb-8 font-medium max-w-lg leading-relaxed">
+                                    Seleccionamos las frutas y verduras más frescas cada mañana para tu hogar.
+                                </p>
+                                <div class="flex flex-col sm:flex-row gap-4">
+                                    <a href="#products"
+                                        class="bg-brand-green hover:bg-brand-darkGreen text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-xl shadow-green-900/20 hover:-translate-y-1 transition-all text-center">
+                                        Ver Catálogo
+                                    </a>
+                                    <a href="https://wa.me/976268558"
+                                        class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-8 py-4 rounded-2xl font-bold text-lg hover:-translate-y-1 transition-all text-center">
+                                        Contáctanos
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            
+                <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-dark/50 to-transparent z-10">
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1604719312566-b7cb0417416a?q=80&w=1920"
+                        class="w-full h-full object-cover transform scale-105 group-hover:scale-100 transition-transform duration-[10s]"
+                        alt="Hero 2">
+                    <div class="absolute inset-0 z-20 flex items-center">
+                        <div class="container mx-auto px-4 md:px-8">
+                            <div class="max-w-xl">
+                                <span
+                                    class="bg-red-500 text-white text-xs md:text-sm font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-4 inline-block shadow-lg">Ofertas
+                                    Flash</span>
+                                <h1
+                                    class="text-4xl md:text-7xl font-black text-white mb-6 leading-tight drop-shadow-2xl">
+                                    Precios de <span class="text-brand-orange">Locura</span>
+                                </h1>
+                                <p class="text-gray-200 text-lg md:text-xl mb-8 font-medium max-w-lg leading-relaxed">
+                                    Aprovecha descuentos exclusivos en abarrotes y productos de limpieza.
+                                </p>
+                                <a href="#products"
+                                    class="inline-block bg-brand-orange hover:bg-orange-700 text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-xl shadow-orange-900/20 hover:-translate-y-1 transition-all">
+                                    Comprar Ahora
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+         
+            <div class="absolute bottom-8 left-0 right-0 z-20 flex justify-center gap-3">
+                <div class="w-12 h-1 bg-white/30 rounded-full overflow-hidden">
+                    <div class="h-full bg-brand-green w-full animate-progress origin-left"></div>
+                </div>
+                <div class="w-2 h-1 bg-white/30 rounded-full"></div>
+                <div class="w-2 h-1 bg-white/30 rounded-full"></div>
+            </div>
+        </section>
+
+    
+        <section
+            class="sticky top-[80px] z-40 bg-gray-50/95 backdrop-blur-xl border-y border-gray-200 shadow-sm mb-12 py-4">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2" id="category-list">
+                
+                    <button
+                        class="filter-btn active flex-none bg-brand-dark text-white px-6 py-3 rounded-xl font-bold text-sm shadow-lg shadow-gray-200/50 transition-all hover:scale-105"
+                        data-category="todos">
+                        <i class="ph-bold ph-squares-four mr-2"></i>Todos
+                    </button>
+
+                    <div class="w-px h-8 bg-gray-300 mx-2 flex-none"></div>
+
+                
+                    <button
+                        class="filter-btn flex-none bg-white text-gray-500 border border-gray-200 px-5 py-3 rounded-xl font-bold text-sm hover:border-brand-green hover:text-brand-green hover:shadow-md transition-all group"
+                        data-category="bebidas">
+                        <i class="ph-duotone ph-brandy text-lg mr-1 group-hover:text-brand-green transition-colors"></i>
+                        Bebidas
+                    </button>
+
+                    <button
+                        class="filter-btn flex-none bg-white text-gray-500 border border-gray-200 px-5 py-3 rounded-xl font-bold text-sm hover:border-brand-green hover:text-brand-green hover:shadow-md transition-all group"
+                        data-category="abarrotes">
+                        <i
+                            class="ph-duotone ph-package text-lg mr-1 group-hover:text-brand-green transition-colors"></i>
+                        Abarrotes
+                    </button>
+
+                    <button
+                        class="filter-btn flex-none bg-white text-gray-500 border border-gray-200 px-5 py-3 rounded-xl font-bold text-sm hover:border-brand-green hover:text-brand-green hover:shadow-md transition-all group"
+                        data-category="frutas">
+                        <i class="ph-duotone ph-carrot text-lg mr-1 group-hover:text-brand-green transition-colors"></i>
+                        Frutas
+                    </button>
+
+                    <button
+                        class="filter-btn flex-none bg-white text-gray-500 border border-gray-200 px-5 py-3 rounded-xl font-bold text-sm hover:border-brand-green hover:text-brand-green hover:shadow-md transition-all group"
+                        data-category="verduras">
+                        <i class="ph-duotone ph-plant text-lg mr-1 group-hover:text-brand-green transition-colors"></i>
+                        Verduras
+                    </button>
+
+                    <button
+                        class="filter-btn flex-none bg-white text-gray-500 border border-gray-200 px-5 py-3 rounded-xl font-bold text-sm hover:border-brand-green hover:text-brand-green hover:shadow-md transition-all group"
+                        data-category="carnes">
+                        <i class="ph-duotone ph-fish text-lg mr-1 group-hover:text-brand-green transition-colors"></i>
+                        Carnes
+                    </button>
+
+                    <button
+                        class="filter-btn flex-none bg-white text-gray-500 border border-gray-200 px-5 py-3 rounded-xl font-bold text-sm hover:border-brand-green hover:text-brand-green hover:shadow-md transition-all group"
+                        data-category="lacteos">
+                        <i class="ph-duotone ph-egg text-lg mr-1 group-hover:text-brand-green transition-colors"></i>
+                        Lácteos
+                    </button>
+
+                    <button
+                        class="filter-btn flex-none bg-white text-gray-500 border border-gray-200 px-5 py-3 rounded-xl font-bold text-sm hover:border-brand-green hover:text-brand-green hover:shadow-md transition-all group"
+                        data-category="panaderia">
+                        <i class="ph-duotone ph-bread text-lg mr-1 group-hover:text-brand-green transition-colors"></i>
+                        Panadería
+                    </button>
+
+                    <button
+                        class="filter-btn flex-none bg-white text-gray-500 border border-gray-200 px-5 py-3 rounded-xl font-bold text-sm hover:border-brand-green hover:text-brand-green hover:shadow-md transition-all group"
+                        data-category="limpieza">
+                        <i
+                            class="ph-duotone ph-hands-soap text-lg mr-1 group-hover:text-brand-green transition-colors"></i>
+                        Limpieza
+                    </button>
+
+                    <button
+                        class="filter-btn flex-none bg-white text-gray-500 border border-gray-200 px-5 py-3 rounded-xl font-bold text-sm hover:border-brand-green hover:text-brand-green hover:shadow-md transition-all group"
+                        data-category="snacks">
+                        <i class="ph-duotone ph-cookie text-lg mr-1 group-hover:text-brand-green transition-colors"></i>
+                        Snacks
+                    </button>
+
+                    <button
+                        class="filter-btn flex-none bg-white text-gray-500 border border-gray-200 px-5 py-3 rounded-xl font-bold text-sm hover:border-brand-green hover:text-brand-green hover:shadow-md transition-all group"
+                        data-category="cuidado-personal">
+                        <i class="ph-duotone ph-heart text-lg mr-1 group-hover:text-brand-green transition-colors"></i>
+                        Cuidado Personal
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="products" class="container mx-auto px-4 mb-20">
+            <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-8">
+             
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer class="bg-gray-900 text-gray-300 py-16">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+
+
+            <div>
+                <a href="#" class="flex items-center gap-2 text-2xl font-bold text-white mb-6">
+                    <i class="ph ph-basket text-brand-orange"></i>
+                    Bodega Thiago
+                </a>
+                <p class="text-sm leading-relaxed opacity-80 mb-6">
+                    Tu tienda de confianza con los productos más frescos y precios competitivos. Llevamos calidad a la
+                    puerta de tu hogar.
+                </p>
+            </div>
+            <div>
+                <h3 class="text-white font-bold text-lg mb-6">Nuestros Productos</h3>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-brand-green transition-colors">Frutas y Verduras</a></li>
+                    <li><a href="#" class="hover:text-brand-green transition-colors">Abarrotes</a></li>
+                    <li><a href="#" class="hover:text-brand-green transition-colors">Bebidas y Licores</a></li>
+                    <li><a href="#" class="hover:text-brand-green transition-colors">Snacks</a></li>
+                    <li><a href="#" class="hover:text-brand-green transition-colors">Lácteos</a></li>
+                </ul>
+            </div>
+
+         
+            <div>
+                <h3 class="text-white font-bold text-lg mb-6">Sustentabilidad</h3>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-brand-green transition-colors">Proveedores Locales</a></li>
+                    <li><a href="#" class="hover:text-brand-green transition-colors">Empaques Eco-amigables</a></li>
+                    <li><a href="#" class="hover:text-brand-green transition-colors">Reducción de Huella</a></li>
+                    <li><a href="#" class="hover:text-brand-green transition-colors">Comercio Justo</a></li>
+                    <li><a href="#" class="hover:text-brand-green transition-colors">recetas saludables</a></li>
+                </ul>
+            </div>
+
+    
+            <div>
+                <h3 class="text-white font-bold text-lg mb-6">Síguenos</h3>
+                <div class="flex gap-4 mb-6">
+                    <a href="#"
+                        class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-green hover:text-white transition-all">
+                        <i class="ph ph-facebook-logo text-xl"></i>
+                    </a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-red-600 hover:text-white transition-all">
+                        <i class="ph ph-youtube-logo text-xl"></i>
+                    </a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-pink-600 hover:text-white transition-all">
+                        <i class="ph ph-instagram-logo text-xl"></i>
+                    </a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-700 hover:text-white transition-all">
+                        <i class="ph ph-linkedin-logo text-xl"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm opacity-60">
+            &copy; 2026 Bodega Thiago. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <a href="https://wa.me/976268558" target="_blank"
+        class="fixed bottom-6 right-6 z-40 bg-green-500 text-white p-4 rounded-full shadow-lg hover:scale-110 hover:bg-green-600 transition-all animate-bounce">
+        <i class="ph ph-whatsapp-logo text-4xl"></i>
+    </a>
+
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-[60] hidden transition-opacity opacity-0"></div>
+    <div id="cart-sidebar"
+        class="fixed inset-y-0 right-0 w-full max-w-sm bg-white z-[61] transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+        <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+            <h2 class="text-xl font-bold text-brand-dark">Tu Canasta</h2>
+            <button id="close-cart" class="text-gray-400 hover:text-red-500 text-2xl">&times;</button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6">
+
+        </div>
+
+        <div class="p-6 bg-gray-50 border-t border-gray-100">
+            <div class="flex justify-between items-end mb-6">
+                <span class="text-gray-500 font-medium">Total a pagar</span>
+                <span id="cart-total" class="text-3xl font-extrabold text-brand-darkGreen">S/ 0.00</span>
+            </div>
+            <button
+                class="w-full bg-brand-green text-white py-4 rounded-xl font-bold text-lg shadow-lg shadow-green-500/20 hover:bg-brand-darkGreen hover:-translate-y-1 transition-all flex justify-center items-center gap-2">
+                <i class="ph ph-whatsapp-logo text-xl"></i>
+                Pedir por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    
+    <script src="script.js"></script>
+
+    <script>
+
+        const slides = document.querySelectorAll('.carousel-slide');
+        let currentSlide = 0;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('opacity-100');
+            slides[currentSlide].classList.add('opacity-0');
+
+            currentSlide = (currentSlide + 1) % slides.length;
+
+            slides[currentSlide].classList.remove('opacity-0');
+            slides[currentSlide].classList.add('opacity-100');
+        }
+
+        setInterval(nextSlide, 5000);
+
+
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-green', 'text-white');
+                    b.classList.add('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+                });
+                btn.classList.remove('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+                btn.classList.add('bg-brand-green', 'text-white');
+            });
+        });
+    </script>
+</body>
+
+</html>
